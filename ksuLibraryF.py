@@ -22,7 +22,7 @@ class KSULibraryApp:
 
     def init_db(self):
         # Create/connect to database
-        conn = sqlite3.connect("ksulibrary.db")
+        conn = sqlite3.connect("ksu_library.db")
         cursor = conn.cursor()
         # Users table with role
         cursor.execute('''
@@ -108,7 +108,7 @@ class KSULibraryApp:
         hashed_pwd = hashlib.sha256(pwd.encode()).hexdigest()
         # Insert into DB
         try:
-            conn = sqlite3.connect("ksulibrary.db")
+            conn = sqlite3.connect("ksu_library.db")
             cursor = conn.cursor()
             cursor.execute("SELECT * FROM users WHERE student_id=?", (sid,))
             if cursor.fetchone():
@@ -149,7 +149,7 @@ class KSULibraryApp:
             return
         hashed_pwd = hashlib.sha256(pwd.encode()).hexdigest()
         try:
-            conn = sqlite3.connect("ksulibrary.db")
+            conn = sqlite3.connect("ksu_library.db")
             cursor = conn.cursor()
             cursor.execute("SELECT password_hash, role FROM users WHERE student_id = ?", (student_id,))
             result = cursor.fetchone()
@@ -209,7 +209,7 @@ class KSULibraryApp:
             self.message_label.config(text="Copies must be a number", fg="red")
             return
         # Insert into DB
-        conn = sqlite3.connect("ksulibrary.db")
+        conn = sqlite3.connect("ksu_library.db")
         cursor = conn.cursor()
         cursor.execute(
             "INSERT INTO books (title, author, category, available_copies) VALUES (?, ?, ?, ?)",
@@ -227,7 +227,7 @@ class KSULibraryApp:
     def backup_data(self):
         # Export books table to CSV
         try:
-            conn = sqlite3.connect("ksulibrary.db")
+            conn = sqlite3.connect("ksu_library.db")
             cursor = conn.cursor()
             cursor.execute("SELECT * FROM books")
             rows = cursor.fetchall()
@@ -307,7 +307,7 @@ class KSULibraryApp:
         self.refresh_reserved()
 
     def refresh_books(self):
-        conn = sqlite3.connect("ksulibrary.db")
+        conn = sqlite3.connect("ksu_library.db")
         cursor = conn.cursor()
         cursor.execute("SELECT * FROM books")
         self.available_books = cursor.fetchall()
@@ -322,7 +322,7 @@ class KSULibraryApp:
         for i in self.tree.get_children():
             self.tree.delete(i)
         # Load reserved for current user
-        conn = sqlite3.connect("ksulibrary.db")
+        conn = sqlite3.connect("ksu_library.db")
         cursor = conn.cursor()
         cursor.execute(
             "SELECT b.title, b.author, b.category, r.reservation_period "
