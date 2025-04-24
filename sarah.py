@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+from leen import signUpWindow #if class name changed change it
 
 
 class ReservedBookViewer:
@@ -34,13 +35,13 @@ class ReservedBookViewer:
 
         self.tree.pack(pady=10, fill='both', expand=True)
 
-        self.load_dummy_data()
+        self.insert_dummydata()
 
         # Logout button
         logout_bttn = tk.Button(self.tab_view, text="Logout", bg="SystemButtonFace", fg="black", width=10, command=self.logout)
         logout_bttn.pack(pady=5)
 
-    def load_dummy_data(self):
+    def insert_dummydata(self):
         dummy_reservs = [
             {"title": "Learning Python", "author": "Mark Lutz", "category": "Programming", "period": "6 days"},
             {"title": "Atomic Habits", "author": "James Clear", "category": "Self-help", "period": "10 days"},
@@ -52,20 +53,13 @@ class ReservedBookViewer:
 
     def logout(self):
         self.root.destroy()
-        signup_window()  
-
+        signup_window()
 
 
 def signup_window():
-    signup_root = tk.Tk()
-    signup_root.title("Sign-Up")
-    signup_root.geometry("300x200")
-    signup_root.configure(bg="white")
-
-    label = tk.Label(signup_root, text="Welcome to the Sign-Up Window!", font=("Arial", 12))
-    label.pack(pady=60)
-
-    signup_root.mainloop()
+    root = tk.Tk()
+    signUpWindow(root)
+    root.mainloop()
 
 
 # Launch student window
