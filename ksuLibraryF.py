@@ -84,7 +84,7 @@ class KSULibraryApp:
             tk.Label(self.root, text=text).grid(row=i, column=0, sticky='w', padx=10, pady=5)
             entries[i].grid(row=i, column=1, padx=10, pady=5)
 
-        tk.Button(self.root, text="Submit", command=self.submit_signup).grid(row=6, column=0, pady=10)
+        tk.Button(self.root, text="Sign up", command=self.submit_signup).grid(row=6, column=0, pady=10)
         tk.Button(self.root, text="Login", command=self.show_login_window).grid(row=6, column=1, pady=10)
 
     def submit_signup(self):
@@ -120,6 +120,8 @@ class KSULibraryApp:
                 )
                 conn.commit()
                 messagebox.showinfo("Success", "Registered successfully!")
+                
+
         except Exception as e:
             messagebox.showerror("Database Error", str(e))
         finally:
@@ -137,6 +139,7 @@ class KSULibraryApp:
             tk.Label(self.root, text=text).grid(row=i, column=0, sticky='w', padx=10, pady=5)
             entries[i].grid(row=i, column=1, padx=10, pady=5)
         tk.Button(self.root, text="Login", command=self.login).grid(row=2, column=0, pady=10)
+        tk.Button(self.root, text="Sign Up", command=self.show_signup_window).grid(row=2, column=1, pady=10)
 
     def login(self):
         student_id = self.ID.get()
@@ -284,7 +287,7 @@ class KSULibraryApp:
         book = self.available_books[idx]
         book_id, title, author, _, available, reserved = book
         # Check existing reservation
-        conn = sqlite3.connect("ksulibrary.db")
+        conn = sqlite3.connect("ksu_library.db")
         cursor = conn.cursor()
         cursor.execute("SELECT * FROM reservations WHERE student_id=? AND book_id=?", (self.current_user, book_id))
         if cursor.fetchone():
