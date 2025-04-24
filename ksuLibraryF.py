@@ -53,8 +53,8 @@ class KSULibraryApp:
         cursor.execute("SELECT * FROM users WHERE student_id=?", (admin_id,))
         if not cursor.fetchone():
             cursor.execute(
-                "INSERT INTO users VALUES (?, ?, ?, ?, ?, ?, ?)",
-                ("Admin", "User", admin_id, admin_pass, "admin@ksu.edu.sa", "0500000000", "admin")
+                "INSERT INTO users VALUES (?, ?, ?, ?, ?, ?)",
+                ("Admin", "User", admin_id, admin_pass, "admin@ksu.edu.sa", "0500000000")
             )
         conn.commit()
         conn.close()
